@@ -178,21 +178,7 @@
     background:radial-gradient(circle at 50% 0%,rgba(139,92,246,.25),transparent 65%),var(--glass);
   }
   @media(min-width:700px){.cta h2{white-space:nowrap;}}
-  .board{padding:20px 3vw 0;max-width:550px;margin:0 auto;}
-  .board-wrap{width:min(550px,100%);margin:0 auto;border:1px solid var(--stroke);border-radius:28px;padding:28px;background:rgba(255,255,255,.03);}
-  .board h2{margin-bottom:6px;}
-  .board .sub{margin-bottom:22px;}
-  .board-form{display:grid;gap:10px;margin-bottom:18px;}
-  .board-form textarea,.reply-form input{
-    width:100%;background:rgba(255,255,255,.04);border:1px solid var(--stroke);color:var(--fg);
-    border-radius:14px;padding:13px 14px;font:inherit;outline:none;
-  }
-  .board-form textarea{min-height:90px;resize:vertical;}
-  .board-form textarea:focus,.reply-form input:focus,.board-form .row input:focus{border-color:rgba(34,211,238,.7);}
-  .board-form .row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap;}
-  .board-form .row input{flex:1;min-width:0;background:rgba(255,255,255,.04);border:1px solid var(--stroke);color:var(--fg);border-radius:14px;padding:12px 14px;font:inherit;outline:none;}
   .btn.small{padding:10px 18px;font-size:.85rem;white-space:nowrap;}
-  .board-status{font-size:.82rem;color:var(--muted);min-height:1.2em;}
   .start-toggle{margin-top:24px;}
   .start-links{display:none;align-items:flex-start;gap:18px;margin-top:14px;}
   .start-links.open{display:flex;flex-wrap:wrap;}
@@ -207,29 +193,6 @@
   .link-chip.link-out:hover{border-color:rgba(34,211,238,.85);background:rgba(34,211,238,.18);}
   .link-chip.link-toggle{border-color:rgba(139,92,246,.55);background:rgba(139,92,246,.14);color:#d9c8ff;}
   .link-chip.link-toggle:hover{border-color:rgba(139,92,246,.9);background:rgba(139,92,246,.22);}
-  .quiz{width:min(550px,100%);margin:0 auto;border:1px solid var(--stroke);border-radius:28px;padding:28px;background:rgba(255,255,255,.03);}
-  .quiz h2{margin-bottom:6px;}
-  .quiz .sub{margin-bottom:22px;}
-  .quiz-card{border:1px solid var(--stroke);border-radius:18px;padding:18px;background:rgba(255,255,255,.02);}
-  .quiz-q{font-size:1.1rem;font-weight:700;line-height:1.5;margin-bottom:14px;white-space:pre-wrap;}
-  .quiz-options{display:grid;gap:8px;}
-  .quiz-option{padding:12px 14px;border:1px solid var(--stroke);border-radius:12px;background:rgba(255,255,255,.02);color:var(--fg);text-align:left;font:inherit;cursor:pointer;transition:border-color .2s,background .2s;}
-  .quiz-option:hover{border-color:rgba(34,211,238,.6);background:rgba(255,255,255,.07);}
-  .quiz-option.correct{border-color:rgba(74,222,128,.8);background:rgba(74,222,128,.12);}
-  .quiz-option.wrong{border-color:rgba(244,114,182,.8);background:rgba(244,114,182,.12);}
-  .quiz-option.muted{opacity:.5;}
-  .quiz-feedback{margin-top:12px;font-size:.9rem;color:var(--muted);min-height:1.4em;white-space:pre-wrap;}
-  .quiz-actions{display:flex;justify-content:flex-end;margin-top:12px;}
-  .q-list{display:grid;gap:12px;margin-top:14px;}
-  .q-item{border:1px solid var(--stroke);border-radius:18px;padding:16px;background:rgba(255,255,255,.02);}
-  .q-meta{font-size:.75rem;color:var(--muted);margin-bottom:8px;}
-  .q-text{line-height:1.65;white-space:pre-wrap;}
-  .answers{margin-top:12px;display:grid;gap:8px;padding-left:12px;border-left:2px solid rgba(139,92,246,.35);}
-  .a-item{font-size:.9rem;line-height:1.6;color:#e8e8ef;white-space:pre-wrap;}
-  .a-meta{font-size:.72rem;color:var(--muted);margin-bottom:2px;}
-  .reply-form{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
-  .reply-form input{flex:1;min-width:180px;}
-  .empty{color:var(--muted);font-size:.9rem;padding:18px 4px;}
   footer{
     display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     padding:30px 3vw;border-top:1px solid var(--stroke);
@@ -361,37 +324,6 @@
     </div>
   </section>
 
-  <section class="reveal" id="quiz" style="padding-bottom:0;">
-    <div class="quiz">
-      <div class="eyebrow">RANDOM QUIZ</div>
-      <h2>생각날 때 한 문제</h2>
-      <p class="sub">점수 없이, 한 번에 한 문제씩 가볍게 풀어보세요. 다음 버튼으로 계속 넘어갈 수 있어요.</p>
-      <div class="quiz-card">
-        <div class="quiz-q" id="quizQ">문제를 불러오는 중...</div>
-        <div class="quiz-options" id="quizOptions"></div>
-        <div class="quiz-feedback" id="quizFeedback"></div>
-        <div class="quiz-actions"><button class="btn small" id="quizNext" type="button">다음 문제</button></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="board reveal" id="qna">
-    <div class="board-wrap">
-      <div class="eyebrow">Q&amp;A BOARD</div>
-      <h2>익명 질문 &amp; 답변</h2>
-      <p class="sub">누구나 편하게 질문하고 답변을 남길 수 있어요.</p>
-      <div class="board-form">
-        <textarea id="qInput" placeholder="궁금한 점을 익명으로 남겨주세요"></textarea>
-        <div class="row">
-          <input id="qSearch" type="text" placeholder="질문/답변 검색">
-          <button class="btn small" id="qSubmit" type="button">질문 등록</button>
-        </div>
-        <span class="board-status" id="boardStatus"></span>
-      </div>
-      <div class="q-list" id="qList"></div>
-    </div>
-  </section>
-
   <div class="marquee">
     <div class="track">
       <div class="group"><span>FLOW ✦ UNDERSTAND ✦ EASY ✦ REPEAT ✦ LEARN ✦ MASTER ✦</span></div>
@@ -475,191 +407,6 @@
   if (orgToggle && orgLinks) {
     orgToggle.addEventListener('click', () => orgLinks.classList.toggle('open'));
   }
-
-  (function(){
-    const questions = [
-      {
-        q: 'P5-2P/J CVD 공정에서 “증착”의 목적은?',
-        options: ['기판 표면에 원하는 막을 형성한다', '웨이퍼를 절단한다', '회로를 지운다'],
-        answer: 0,
-        tip: '증착(Deposition)은 기판 위에 얇은 막을 쌓는 공정입니다.'
-      },
-      {
-        q: '조직도에서 “보고 라인”이 표시하는 것은?',
-        options: ['업무 권한과 결재 흐름', '설비 온도', '재고 수량'],
-        answer: 0,
-        tip: '보고 라인은 누구에게 보고하고 의사결정이 어떻게 전달되는지를 보여줍니다.'
-      },
-      {
-        q: '공정 데이터를 읽을 때 가장 먼저 확인해야 할 것은?',
-        options: ['단위와 기준 범위', '화면 색상', '파일 이름 길이'],
-        answer: 0,
-        tip: '같은 숫자라도 단위와 기준(spec)이 다르면 의미가 완전히 달라집니다.'
-      }
-    ];
-    const qEl = document.getElementById('quizQ');
-    const optEl = document.getElementById('quizOptions');
-    const fbEl = document.getElementById('quizFeedback');
-    const nextEl = document.getElementById('quizNext');
-    if (!qEl || !optEl || !fbEl || !nextEl) return;
-    let idx = Math.floor(Math.random() * questions.length);
-    let answered = false;
-
-    function show(){
-      const item = questions[idx];
-      answered = false;
-      qEl.textContent = item.q;
-      fbEl.textContent = '';
-      optEl.innerHTML = '';
-      item.options.forEach((text, i) => {
-        const b = document.createElement('button');
-        b.className = 'quiz-option';
-        b.type = 'button';
-        b.textContent = text;
-        b.addEventListener('click', () => {
-          if (answered) return;
-          answered = true;
-          [...optEl.children].forEach((c, ci) => {
-            if (ci === item.answer) c.classList.add('correct');
-            else if (ci === i) c.classList.add('wrong');
-            else c.classList.add('muted');
-          });
-          const correctText = item.options[item.answer];
-          fbEl.textContent = i === item.answer
-            ? `✅ 정답입니다! ${item.tip}`
-            : `❌ 오답입니다. 정답은 “${correctText}”입니다. ${item.tip}`;
-        });
-        optEl.appendChild(b);
-      });
-    }
-
-    nextEl.addEventListener('click', () => {
-      idx = (idx + 1 + Math.floor(Math.random() * (questions.length - 1))) % questions.length;
-      show();
-    });
-    show();
-  })();
-
-  // Anonymous Q&A board (shared)
-  (function(){
-    const API = 'https://api.restful-api.dev/objects/ff808181a2289a8e01a283077067060b';
-    const listEl = document.getElementById('qList');
-    const inputEl = document.getElementById('qInput');
-    const submitEl = document.getElementById('qSubmit');
-    const statusEl = document.getElementById('boardStatus');
-    const searchEl = document.getElementById('qSearch');
-    if (!listEl || !inputEl || !submitEl) return;
-    let board = { questions: [] };
-    let busy = false;
-
-    const esc = (s='') => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-    const fmt = (ts) => { try { return new Date(ts).toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}); } catch(e){ return ''; } };
-    const setStatus = (msg) => { statusEl.textContent = msg || ''; };
-
-    function render(){
-      const keyword = (searchEl?.value || '').trim().toLowerCase();
-      let qs = (board.questions || []).slice().sort((a,b)=>(b.ts||0)-(a.ts||0));
-      if (keyword) {
-        qs = qs.filter(q => {
-          const inQ = (q.text || '').toLowerCase().includes(keyword);
-          const inA = (q.answers||[]).some(a => (a.text||'').toLowerCase().includes(keyword));
-          return inQ || inA;
-        });
-      }
-      if (!qs.length){
-        listEl.innerHTML = `<div class="empty">${keyword ? '검색 결과가 없어요.' : '아직 등록된 질문이 없어요. 첫 질문을 남겨보세요.'}</div>`;
-        return;
-      }
-      listEl.innerHTML = qs.map(q => {
-        const answers = (q.answers||[]).map(a => `
-          <div class="a-item">
-            <div class="a-meta">익명 답변 · ${esc(fmt(a.ts))}</div>
-            <div>${esc(a.text)}</div>
-          </div>`).join('');
-        return `
-          <div class="q-item" data-id="${esc(q.id)}">
-            <div class="q-meta">익명 질문 · ${esc(fmt(q.ts))}</div>
-            <div class="q-text">${esc(q.text)}</div>
-            <div class="answers">${answers || '<div class="a-meta">아직 답변이 없어요.</div>'}</div>
-            <div class="reply-form">
-              <input type="text" placeholder="익명으로 답변 달기" maxlength="300">
-              <button class="btn small ghost" type="button" data-action="reply">답변</button>
-            </div>
-          </div>`;
-      }).join('');
-    }
-
-    async function load(){
-      setStatus('불러오는 중...');
-      try {
-        const r = await fetch(API, { cache: 'no-store' });
-        if (!r.ok) throw new Error('load');
-        const j = await r.json();
-        const data = j && j.data ? j.data : {};
-        board.questions = Array.isArray(data.questions) ? data.questions : [];
-        render();
-        setStatus('');
-      } catch(e) {
-        setStatus('게시판을 불러오지 못했어요. 잠시 후 새로고침 해주세요.');
-        listEl.innerHTML = '<div class="empty">게시판 연결에 실패했습니다.</div>';
-      }
-    }
-
-    async function save(next){
-      const r = await fetch(API, {
-        method:'PUT',
-        headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ name:'cvd-qna-board-shimbbori', data:{ questions: next } })
-      });
-      if (!r.ok) throw new Error('save');
-      const j = await r.json();
-      board.questions = (j.data && Array.isArray(j.data.questions)) ? j.data.questions : next;
-      render();
-    }
-
-    submitEl.addEventListener('click', async () => {
-      const text = inputEl.value.trim();
-      if (!text || busy) return;
-      busy = true; setStatus('등록 중...');
-      try {
-        // 최신 데이터 기준으로 저장 (동시 작성 충돌 최소화)
-        const fresh = await (await fetch(API,{cache:'no-store'})).json();
-        const qs = Array.isArray(fresh?.data?.questions) ? fresh.data.questions : (board.questions||[]);
-        qs.push({ id: 'q_' + Date.now() + '_' + Math.random().toString(36).slice(2,7), text, ts: Date.now(), answers: [] });
-        await save(qs);
-        inputEl.value = '';
-        setStatus('등록 완료');
-        setTimeout(()=>setStatus(''), 1200);
-      } catch(e) { setStatus('등록 실패. 다시 시도해주세요.'); }
-      busy = false;
-    });
-
-    listEl.addEventListener('click', async (e) => {
-      const btn = e.target.closest('button[data-action="reply"]');
-      if (!btn || busy) return;
-      const item = btn.closest('.q-item');
-      const id = item?.dataset?.id;
-      const inp = item?.querySelector('input');
-      const text = inp?.value.trim();
-      if (!id || !text) return;
-      busy = true; setStatus('답변 등록 중...');
-      try {
-        const fresh = await (await fetch(API,{cache:'no-store'})).json();
-        const qs = Array.isArray(fresh?.data?.questions) ? fresh.data.questions : (board.questions||[]);
-        const q = qs.find(x => x.id === id);
-        if (!q) throw new Error('notfound');
-        q.answers = Array.isArray(q.answers) ? q.answers : [];
-        q.answers.push({ text, ts: Date.now() });
-        await save(qs);
-        setStatus('답변 등록 완료');
-        setTimeout(()=>setStatus(''), 1200);
-      } catch(err) { setStatus('답변 등록 실패. 다시 시도해주세요.'); }
-      busy = false;
-    });
-
-    searchEl?.addEventListener('input', render);
-    load();
-  })();
 
   const revealer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
