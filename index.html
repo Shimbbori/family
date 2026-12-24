@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>유주네 가족 홈페이지</title>
+<title>유주네 홈피</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap');
 
@@ -84,7 +84,7 @@
   header{
     position:fixed;top:0;left:0;right:0;z-index:50;
     display:flex;align-items:center;justify-content:space-between;
-    padding:22px 6vw;
+    padding:22px 3vw;
     backdrop-filter:blur(14px);
     background:rgba(7,7,11,.55);
     border-bottom:1px solid var(--stroke);
@@ -110,7 +110,7 @@
   .hero{
     min-height:100vh;display:flex;flex-direction:column;
     align-items:center;justify-content:center;text-align:center;
-    padding:140px 6vw 80px;
+    padding:140px 3vw 80px;
   }
   .pill{
     display:inline-flex;align-items:center;gap:8px;
@@ -140,8 +140,8 @@
   .stat b{display:block;font-size:2.2rem;letter-spacing:-.04em}
   .stat small{color:var(--muted);font-size:.8rem}
 
-  section{padding:110px 6vw;max-width:1100px;margin:auto}
-  #features{max-width:1100px;}
+  section{padding:110px 3vw;max-width:550px;margin:auto}
+  #features{max-width:550px;}
   .eyebrow{color:var(--cyan);font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
   h2{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.045em;margin:14px 0 18px;line-height:1.1}
   .sub{color:var(--muted);max-width:560px;line-height:1.7}
@@ -168,22 +168,22 @@
   }
   @keyframes spin{to{transform:rotate(360deg)}}
 
-  .marquee{width:min(1100px,100%);margin:40px auto;overflow:hidden;border:1px solid var(--stroke);border-radius:100px;padding:26px 0;background:rgba(255,255,255,.02)}
+  .marquee{width:min(550px,100%);margin:40px auto;overflow:hidden;border:1px solid var(--stroke);border-radius:100px;padding:26px 0;background:rgba(255,255,255,.02)}
   .track{display:flex;width:max-content;animation:scroll 9s linear infinite}
   .group{display:flex;gap:60px;padding-right:60px}
   .track span{font-size:1.6rem;font-weight:900;color:rgba(255,255,255,.22);letter-spacing:-.03em;white-space:nowrap}
   @keyframes scroll{to{transform:translateX(-50%)}}
 
   .cta{
-    width:min(1100px,100%);
+    width:min(550px,100%);
     display:flex;flex-direction:column;align-items:center;
     text-align:center;border:1px solid var(--stroke);border-radius:34px;
     padding:80px 40px;margin:40px auto 100px;
     background:radial-gradient(circle at 50% 0%,rgba(139,92,246,.25),transparent 65%),var(--glass);
   }
   @media(min-width:700px){.cta h2{white-space:nowrap;}}
-  .board{padding:20px 6vw 0;max-width:1100px;margin:0 auto;}
-  .board-wrap{width:min(1100px,100%);margin:0 auto;border:1px solid var(--stroke);border-radius:28px;padding:28px;background:rgba(255,255,255,.03);}
+  .board{padding:20px 3vw 0;max-width:550px;margin:0 auto;}
+  .board-wrap{width:min(550px,100%);margin:0 auto;border:1px solid var(--stroke);border-radius:28px;padding:28px;background:rgba(255,255,255,.03);}
   .board h2{margin-bottom:6px;}
   .board .sub{margin-bottom:22px;}
   .board-form{display:grid;gap:10px;margin-bottom:18px;}
@@ -211,7 +211,7 @@
   .link-chip.link-out:hover{border-color:rgba(34,211,238,.85);background:rgba(34,211,238,.18);}
   .link-chip.link-toggle{border-color:rgba(139,92,246,.55);background:rgba(139,92,246,.14);color:#d9c8ff;}
   .link-chip.link-toggle:hover{border-color:rgba(139,92,246,.9);background:rgba(139,92,246,.22);}
-  .quiz{width:min(1100px,100%);margin:0 auto;border:1px solid var(--stroke);border-radius:28px;padding:28px;background:rgba(255,255,255,.03);}
+  .quiz{width:min(550px,100%);margin:0 auto;border:1px solid var(--stroke);border-radius:28px;padding:28px;background:rgba(255,255,255,.03);}
   .quiz h2{margin-bottom:6px;}
   .quiz .sub{margin-bottom:22px;}
   .quiz-card{border:1px solid var(--stroke);border-radius:18px;padding:18px;background:rgba(255,255,255,.02);}
@@ -236,7 +236,7 @@
   .empty{color:var(--muted);font-size:.9rem;padding:18px 4px;}
   footer{
     display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
-    padding:30px 6vw;border-top:1px solid var(--stroke);
+    padding:30px 3vw;border-top:1px solid var(--stroke);
     color:var(--muted);font-size:.82rem;position:relative;z-index:2;
   }
 
@@ -266,26 +266,14 @@
 <div class="snow" id="snow" aria-hidden="true"></div>
 
 <header>
-  <div class="logo">P5-2P/J CVD<span>✦</span></div>
-  <nav>
-    <a href="#features">시작하기</a>
-    <a href="#about">MEMORY</a>
-    <a href="#story-a">A</a>
-    <a href="#story-b">B</a>
-    <a href="#story-c">C</a>
-    <a href="#story-d">D</a>
-    <a href="#story-e">E</a>
-    <a href="#quiz">QUIZ</a>
-    <a href="#qna">Q&A</a>
-    <a href="#contact">콘텐츠 링크</a>
-  </nav>
+  <div class="logo">유주네 홈피<span>✦</span></div>
   <button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">처음으로</button>
 </header>
 
 <main>
   <div class="hero">
     <div class="pill"><span class="dot"></span> 당신의 성장을 응원합니다!</div>
-    <h1>유주네 <span class="grad">가족 홈페이지</span></h1>
+    <h1>유주네 <span class="grad">홈피</span></h1>
     <p>흐름을 이해하고, 쉽게 찾아 반복 학습하며, 내 것으로 만들자.</p>
 
     <div class="stats">
