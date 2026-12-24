@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA — beyond the ordinary</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap');
+
+  :root{
+    --bg:#07070b;
+    --fg:#f4f4f7;
+    --muted:#a0a0b0;
+    --violet:#8b5cf6;
+    --cyan:#22d3ee;
+    --pink:#f472b6;
+    --glass:rgba(255,255,255,.05);
+    --stroke:rgba(255,255,255,.10);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--fg);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .blob{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(120px);
+    opacity:.35;
+    z-index:0;
+    pointer-events:none;
+    animation:float 18s ease-in-out infinite;
+  }
+  .blob.a{width:520px;height:520px;background:var(--violet);top:-180px;left:-120px}
+  .blob.b{width:460px;height:460px;background:var(--cyan);top:35%;right:-160px;animation-delay:-6s}
+  .blob.c{width:420px;height:420px;background:var(--pink);bottom:-160px;left:30%;animation-delay:-11s}
+  @keyframes float{
+    0%,100%{transform:translate(0,0) scale(1)}
+    33%{transform:translate(60px,-40px) scale(1.12)}
+    66%{transform:translate(-40px,50px) scale(.92)}
+  }
+
+  .grid-bg{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:linear-gradient(to bottom,#000 0%,transparent 85%);
+  }
+
+  .cursor{
+    position:fixed;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(139,92,246,.15),transparent 70%);
+    transform:translate(-50%,-50%);pointer-events:none;z-index:1;
+    transition:opacity .3s;
+  }
+
+  .snow{
+    position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;
+  }
+  .snowflake{
+    position:absolute;top:-10vh;color:#fff;opacity:.75;user-select:none;
+    text-shadow:0 0 8px rgba(255,255,255,.35);
+    animation-name:snow-fall,snow-sway;
+    animation-timing-function:linear,ease-in-out;
+    animation-iteration-count:infinite,infinite;
+    will-change:transform;
+  }
+  @keyframes snow-fall{
+    0%{transform:translate3d(var(--drift,0px),-10vh,0)}
+    100%{transform:translate3d(calc(var(--drift,0px) + var(--drift-end,20px)),110vh,0)}
+  }
+  @keyframes snow-sway{
+    0%,100%{margin-left:0}
+    50%{margin-left:var(--sway,18px)}
+  }
+
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 6vw;
+    backdrop-filter:blur(14px);
+    background:rgba(7,7,11,.55);
+    border-bottom:1px solid var(--stroke);
+  }
+  .logo{font-weight:900;font-size:1.35rem;letter-spacing:-.04em}
+  .logo span{
+    background:linear-gradient(90deg,var(--violet),var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  nav{display:flex;gap:34px}
+  nav a{color:var(--muted);text-decoration:none;font-size:.9rem;transition:color .2s}
+  nav a:hover{color:#fff}
+  .btn{
+    border:0;cursor:pointer;font-family:inherit;font-weight:700;
+    padding:12px 24px;border-radius:100px;color:#07070b;
+    background:linear-gradient(90deg,var(--cyan),var(--violet));
+    transition:transform .2s,box-shadow .2s;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(139,92,246,.4)}
+
+  main{position:relative;z-index:2}
+
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    padding:140px 6vw 80px;
+  }
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--stroke);background:var(--glass);
+    padding:8px 16px;border-radius:100px;font-size:.8rem;color:var(--muted);
+    margin-bottom:28px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 12px #4ade80;animation:pulse 1.8s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  h1{
+    font-size:clamp(3rem,9vw,7.5rem);line-height:.98;letter-spacing:-.06em;
+    font-weight:900;
+  }
+  h1 .grad{
+    background:linear-gradient(110deg,var(--violet),var(--pink),var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    background-size:200% auto;
+    animation:shine 6s linear infinite;
+  }
+  @keyframes shine{to{background-position:200% center}}
+  .hero p{max-width:560px;margin:28px auto 36px;color:var(--muted);line-height:1.7;font-size:1.05rem}
+  .actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .btn.ghost{background:var(--glass);color:#fff;border:1px solid var(--stroke)}
+  .btn.ghost:hover{background:rgba(255,255,255,.12);box-shadow:none}
+
+  .stats{display:flex;gap:50px;margin-top:36px;flex-wrap:wrap;justify-content:center}
+  .stat b{display:block;font-size:2.2rem;letter-spacing:-.04em}
+  .stat small{color:var(--muted);font-size:.8rem}
+
+  section{padding:110px 6vw;max-width:1100px;margin:auto}
+  #features{max-width:1100px;}
+  .eyebrow{color:var(--cyan);font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+  h2{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.045em;margin:14px 0 18px;line-height:1.1}
+  .sub{color:var(--muted);max-width:560px;line-height:1.7}
+  @media(min-width:900px){#features h2{white-space:nowrap;}}
+
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+  .card{
+    background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+    border:1px solid var(--stroke);border-radius:26px;padding:32px;
+    position:relative;overflow:hidden;
+    transition:transform .35s,border-color .35s;
+  }
+  .card:hover{transform:translateY(-8px);border-color:rgba(139,92,246,.6)}
+  .card.wide{grid-column:span 2;grid-row:span 2}
+  .card .ico{font-size:1.8rem;margin-bottom:22px}
+  .card h3{font-size:1.25rem;margin-bottom:10px;letter-spacing:-.02em}
+  .card p{color:var(--muted);font-size:.9rem;line-height:1.6}
+  .card .num{position:absolute;right:26px;top:22px;font-size:5rem;font-weight:900;opacity:.05;line-height:1}
+  .orb{
+    width:180px;height:180px;border-radius:50%;margin:30px auto 0;
+    background:conic-gradient(from 0deg,var(--violet),var(--cyan),var(--pink),var(--violet));
+    filter:blur(2px);animation:spin 8s linear infinite;
+    box-shadow:0 0 80px rgba(139,92,246,.5);
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .marquee{width:min(1100px,100%);margin:40px auto;overflow:hidden;border:1px solid var(--stroke);border-radius:100px;padding:26px 0;background:rgba(255,255,255,.02)}
+  .track{display:flex;width:max-content;animation:scroll 9s linear infinite}
+  .group{display:flex;gap:60px;padding-right:60px}
+  .track span{font-size:1.6rem;font-weight:900;color:rgba(255,255,255,.22);letter-spacing:-.03em;white-space:nowrap}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  .cta{
+    width:min(1100px,100%);
+    display:flex;flex-direction:column;align-items:center;
+    text-align:center;border:1px solid var(--stroke);border-radius:34px;
+    padding:80px 40px;margin:40px auto 100px;
+    background:radial-gradient(circle at 50% 0%,rgba(139,92,246,.25),transparent 65%),var(--glass);
+  }
+  @media(min-width:700px){.cta h2{white-space:nowrap;}}
+  .board{padding:20px 6vw 0;max-width:1100px;margin:0 auto;}
+  .board-wrap{width:min(1100px,100%);margin:0 auto;border:1px solid var(--stroke);border-radius:28px;padding:28px;background:rgba(255,255,255,.03);}
+  .board h2{margin-bottom:6px;}
+  .board .sub{margin-bottom:22px;}
+  .board-form{display:grid;gap:10px;margin-bottom:18px;}
+  .board-form textarea,.reply-form input{
+    width:100%;background:rgba(255,255,255,.04);border:1px solid var(--stroke);color:var(--fg);
+    border-radius:14px;padding:13px 14px;font:inherit;outline:none;
+  }
+  .board-form textarea{min-height:90px;resize:vertical;}
+  .board-form textarea:focus,.reply-form input:focus,.board-form .row input:focus{border-color:rgba(34,211,238,.7);}
+  .board-form .row{display:flex;gap:10px;align-items:center;flex-wrap:nowrap;}
+  .board-form .row input{flex:1;min-width:0;background:rgba(255,255,255,.04);border:1px solid var(--stroke);color:var(--fg);border-radius:14px;padding:12px 14px;font:inherit;outline:none;}
+  .btn.small{padding:10px 18px;font-size:.85rem;white-space:nowrap;}
+  .board-status{font-size:.82rem;color:var(--muted);min-height:1.2em;}
+  .start-toggle{margin-top:24px;}
+  .start-links{display:none;align-items:flex-start;gap:18px;margin-top:14px;}
+  .start-links.open{display:flex;flex-wrap:wrap;}
+  .start-links-top{display:flex;flex-direction:column;align-items:flex-start;gap:10px;}
+  .org-links{display:none;flex-direction:column;align-items:flex-start;gap:8px;margin-top:2px;padding-left:22px;}
+  .org-links.open{display:flex;}
+  button.link-chip{font-family:inherit;cursor:pointer;}
+  .link-chip{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:14px;border:1px solid var(--stroke);background:var(--glass);color:var(--fg);text-decoration:none;font-weight:600;font-size:.92rem;transition:transform .2s,border-color .2s,background .2s;}
+  .link-chip:hover{transform:translateY(-2px);color:var(--fg);}
+  .link-chip .emo{font-size:1rem;line-height:1;}
+  .link-chip.link-out{border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.10);color:#baf4ff;}
+  .link-chip.link-out:hover{border-color:rgba(34,211,238,.85);background:rgba(34,211,238,.18);}
+  .link-chip.link-toggle{border-color:rgba(139,92,246,.55);background:rgba(139,92,246,.14);color:#d9c8ff;}
+  .link-chip.link-toggle:hover{border-color:rgba(139,92,246,.9);background:rgba(139,92,246,.22);}
+  .quiz{width:min(1100px,100%);margin:0 auto;border:1px solid var(--stroke);border-radius:28px;padding:28px;background:rgba(255,255,255,.03);}
+  .quiz h2{margin-bottom:6px;}
+  .quiz .sub{margin-bottom:22px;}
+  .quiz-card{border:1px solid var(--stroke);border-radius:18px;padding:18px;background:rgba(255,255,255,.02);}
+  .quiz-q{font-size:1.1rem;font-weight:700;line-height:1.5;margin-bottom:14px;white-space:pre-wrap;}
+  .quiz-options{display:grid;gap:8px;}
+  .quiz-option{padding:12px 14px;border:1px solid var(--stroke);border-radius:12px;background:rgba(255,255,255,.02);color:var(--fg);text-align:left;font:inherit;cursor:pointer;transition:border-color .2s,background .2s;}
+  .quiz-option:hover{border-color:rgba(34,211,238,.6);background:rgba(255,255,255,.07);}
+  .quiz-option.correct{border-color:rgba(74,222,128,.8);background:rgba(74,222,128,.12);}
+  .quiz-option.wrong{border-color:rgba(244,114,182,.8);background:rgba(244,114,182,.12);}
+  .quiz-option.muted{opacity:.5;}
+  .quiz-feedback{margin-top:12px;font-size:.9rem;color:var(--muted);min-height:1.4em;white-space:pre-wrap;}
+  .quiz-actions{display:flex;justify-content:flex-end;margin-top:12px;}
+  .q-list{display:grid;gap:12px;margin-top:14px;}
+  .q-item{border:1px solid var(--stroke);border-radius:18px;padding:16px;background:rgba(255,255,255,.02);}
+  .q-meta{font-size:.75rem;color:var(--muted);margin-bottom:8px;}
+  .q-text{line-height:1.65;white-space:pre-wrap;}
+  .answers{margin-top:12px;display:grid;gap:8px;padding-left:12px;border-left:2px solid rgba(139,92,246,.35);}
+  .a-item{font-size:.9rem;line-height:1.6;color:#e8e8ef;white-space:pre-wrap;}
+  .a-meta{font-size:.72rem;color:var(--muted);margin-bottom:2px;}
+  .reply-form{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+  .reply-form input{flex:1;min-width:180px;}
+  .empty{color:var(--muted);font-size:.9rem;padding:18px 4px;}
+  footer{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    padding:30px 6vw;border-top:1px solid var(--stroke);
+    color:var(--muted);font-size:.82rem;position:relative;z-index:2;
+  }
+
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.show{opacity:1;transform:none}
+
+  @media(max-width:860px){
+    nav{display:none}
+    .bento{grid-template-columns:repeat(2,1fr)}
+    .card.wide{grid-column:span 2;grid-row:auto}
+    .stats{gap:28px}
+  }
+  @media(max-width:520px){
+    .bento{grid-template-columns:1fr}
+    .card.wide{grid-column:span 1}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
+<div class="cursor" id="cursor"></div>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<header>
+  <div class="logo">P5-2P/J CVD<span>✦</span></div>
+  <nav>
+    <a href="#features">시작하기</a>
+    <a href="#about">MEMORY</a>
+    <a href="#story-a">A</a>
+    <a href="#story-b">B</a>
+    <a href="#story-c">C</a>
+    <a href="#story-d">D</a>
+    <a href="#story-e">E</a>
+    <a href="#quiz">QUIZ</a>
+    <a href="#qna">Q&A</a>
+    <a href="#contact">콘텐츠 링크</a>
+  </nav>
+  <button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">처음으로</button>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="pill"><span class="dot"></span> 당신의 성장을 응원합니다!</div>
+    <h1>신입엔지니어 <span class="grad">트레이닝 맵</span></h1>
+    <p>흐름을 이해하고, 쉽게 찾아 반복 학습하며, 내 것으로 만들자.</p>
+
+    <div class="stats">
+      <div class="stat"><b id="visitCount" data-count="0" data-suffix="">0</b><small>누적 접속수</small></div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="reveal">
+      <div class="eyebrow">START</div>
+      <h2>CVD 공정엔지니어 여정의 시작.</h2>
+      <p class="sub">속도, 보안, 확장성. 세 가지를 모두 갖춘 설계로 아이디어가 실현되는 순간까지 함께합니다.</p>
+      <div class="start-toggle">
+        <button class="btn small" id="startToggle" type="button">시작하기</button>
+        <div class="start-links" id="startLinks">
+          <a class="link-chip link-out" href="https://example.com/semiconductor" target="_blank" rel="noopener noreferrer"><span class="emo">🔲</span>반도체</a>
+          <div class="start-links-top">
+            <button class="link-chip link-toggle" id="orgToggle" type="button"><span class="emo">👥</span>조직도</button>
+            <div class="org-links" id="orgLinks">
+              <a class="link-chip link-out" href="https://www.naver.com" target="_blank" rel="noopener noreferrer"><span class="emo">🧪</span>CVD</a>
+              <a class="link-chip link-out" href="https://www.google.com" target="_blank" rel="noopener noreferrer"><span class="emo">⚙️</span>ETCH</a>
+              <a class="link-chip link-out" href="https://www.daum.net" target="_blank" rel="noopener noreferrer"><span class="emo">💡</span>PHOTO</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="marquee">
+    <div class="track">
+      <div class="group"><span>FLOW ✦ UNDERSTAND ✦ EASY ✦ REPEAT ✦ LEARN ✦ MASTER ✦</span></div>
+      <div class="group"><span>FLOW ✦ UNDERSTAND ✦ EASY ✦ REPEAT ✦ LEARN ✦ MASTER ✦</span></div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="reveal">
+      <div class="eyebrow">OUR STORY</div>
+      <h2>단순함은<br>최고의 정교함.</h2>
+      <p class="sub">우리는 수많은 도구 사이에서 길을 잃는 사람들을 위해 NOVA를 만들었습니다. 기술은 눈에 띄지 않을 때 가장 강력합니다.</p>
+    </div>
+  </section>
+
+  <section id="story-a">
+    <div class="reveal">
+      <div class="eyebrow">STORY A</div>
+      <h2>흐름을 읽는 힘.<br>매일의 baseline.</h2>
+      <p class="sub">공정의 흐름을 이해하면 작은 신호도 놓치지 않습니다. 반복된 관찰이 판단을 빠르게 만듭니다.</p>
+    </div>
+  </section>
+
+  <section id="story-b">
+    <div class="reveal">
+      <div class="eyebrow">STORY B</div>
+      <h2>찾는 일이 쉬워지면,<br>답도 가까워집니다.</h2>
+      <p class="sub">필요한 정보를 빠르게 찾는 순간, 문제 해결의 속도도 함께 달라집니다.</p>
+    </div>
+  </section>
+
+  <section id="story-c">
+    <div class="reveal">
+      <div class="eyebrow">STORY C</div>
+      <h2>기록은 남고,<br>경험이 됩니다.</h2>
+      <p class="sub">오늘의 메모가 내일의 기준이 됩니다. 작은 기록이 쌓여 나만의 지식이 됩니다.</p>
+    </div>
+  </section>
+
+  <div class="marquee">
+    <div class="track">
+      <div class="group"><span>FLOW ✦ UNDERSTAND ✦ EASY ✦ REPEAT ✦ LEARN ✦ MASTER ✦</span></div>
+      <div class="group"><span>FLOW ✦ UNDERSTAND ✦ EASY ✦ REPEAT ✦ LEARN ✦ MASTER ✦</span></div>
+    </div>
+  </div>
+
+  <section id="story-d">
+    <div class="reveal">
+      <div class="eyebrow">STORY D</div>
+      <h2>함께 나누면,<br>멀리 갑니다.</h2>
+      <p class="sub">질문과 답변이 오가는 순간 팀의 이해도가 자랍니다. 지식은 나눌 때 더 선명해집니다.</p>
+    </div>
+  </section>
+
+  <section id="story-e">
+    <div class="reveal">
+      <div class="eyebrow">STORY E</div>
+      <h2>내 것으로 만들 때,<br>실력이 됩니다.</h2>
+      <p class="sub">이해한 뒤 반복하고, 반복한 것을 정리하면 그제서야 나의 역량이 됩니다.</p>
+    </div>
+  </section>
+
+  <section class="reveal" id="quiz" style="padding-bottom:0;">
+    <div class="quiz">
+      <div class="eyebrow">RANDOM QUIZ</div>
+      <h2>생각날 때 한 문제</h2>
+      <p class="sub">점수 없이, 한 번에 한 문제씩 가볍게 풀어보세요. 다음 버튼으로 계속 넘어갈 수 있어요.</p>
+      <div class="quiz-card">
+        <div class="quiz-q" id="quizQ">문제를 불러오는 중...</div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <div class="quiz-actions"><button class="btn small" id="quizNext" type="button">다음 문제</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="board reveal" id="qna">
+    <div class="board-wrap">
+      <div class="eyebrow">Q&amp;A BOARD</div>
+      <h2>익명 질문 &amp; 답변</h2>
+      <p class="sub">누구나 편하게 질문하고 답변을 남길 수 있어요.</p>
+      <div class="board-form">
+        <textarea id="qInput" placeholder="궁금한 점을 익명으로 남겨주세요"></textarea>
+        <div class="row">
+          <input id="qSearch" type="text" placeholder="질문/답변 검색">
+          <button class="btn small" id="qSubmit" type="button">질문 등록</button>
+        </div>
+        <span class="board-status" id="boardStatus"></span>
+      </div>
+      <div class="q-list" id="qList"></div>
+    </div>
+  </section>
+
+  <div class="marquee">
+    <div class="track">
+      <div class="group"><span>FLOW ✦ UNDERSTAND ✦ EASY ✦ REPEAT ✦ LEARN ✦ MASTER ✦</span></div>
+      <div class="group"><span>FLOW ✦ UNDERSTAND ✦ EASY ✦ REPEAT ✦ LEARN ✦ MASTER ✦</span></div>
+    </div>
+  </div>
+
+  <section id="contact" class="cta reveal">
+    <div class="eyebrow">READY WHEN YOU ARE</div>
+    <h2>지금 다른 학습도 시작해볼까요?</h2>
+    <p class="sub" style="margin:0 auto 28px">다양한 학습 콘텐츠를 만나보세요.</p>
+    <div class="actions">
+      <button class="btn" onclick="window.open('https://www.google.com','_blank','noopener,noreferrer')">GOOGLE 접속</button>
+      <button class="btn" onclick="alert('환영합니다! NOVA와 함께 시작해요 ✦')">무료 계정 만들기</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>© 2026 P5-2P/J CVD. All rights reserved.</div>
+  <div>Built with HTML · CSS · JavaScript</div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  window.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+
+  (function(){
+    const root = document.getElementById('snow');
+    if (!root) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const count = reduce ? 18 : 70;
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < count; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'snowflake';
+      flake.textContent = Math.random() > 0.75 ? '•' : '❄';
+      const size = 8 + Math.random() * 16;
+      const left = Math.random() * 100;
+      const fall = 8 + Math.random() * 14;
+      const sway = 3 + Math.random() * 5;
+      const delay = Math.random() * 12;
+      const drift = (Math.random() * 40 - 20).toFixed(1) + 'px';
+      const driftEnd = (Math.random() * 80 - 40).toFixed(1) + 'px';
+      flake.style.left = left + 'vw';
+      flake.style.fontSize = size.toFixed(1) + 'px';
+      flake.style.opacity = (0.25 + Math.random() * 0.65).toFixed(2);
+      flake.style.animationDuration = fall.toFixed(2) + 's,' + sway.toFixed(2) + 's';
+      flake.style.animationDelay = (-delay).toFixed(2) + 's,' + (-Math.random()*5).toFixed(2) + 's';
+      flake.style.setProperty('--drift', drift);
+      flake.style.setProperty('--drift-end', driftEnd);
+      flake.style.setProperty('--sway', (8 + Math.random()*18).toFixed(1) + 'px');
+      frag.appendChild(flake);
+    }
+    root.appendChild(frag);
+  })();
+
+  const startToggle = document.getElementById('startToggle');
+  const startLinks = document.getElementById('startLinks');
+  if (startToggle && startLinks) {
+    startToggle.addEventListener('click', () => {
+      const open = startLinks.classList.toggle('open');
+      startToggle.textContent = open ? '접기' : '시작하기';
+    });
+  }
+
+  const orgToggle = document.getElementById('orgToggle');
+  const orgLinks = document.getElementById('orgLinks');
+  if (orgToggle && orgLinks) {
+    orgToggle.addEventListener('click', () => orgLinks.classList.toggle('open'));
+  }
+
+  (function(){
+    const questions = [
+      {
+        q: 'P5-2P/J CVD 공정에서 “증착”의 목적은?',
+        options: ['기판 표면에 원하는 막을 형성한다', '웨이퍼를 절단한다', '회로를 지운다'],
+        answer: 0,
+        tip: '증착(Deposition)은 기판 위에 얇은 막을 쌓는 공정입니다.'
+      },
+      {
+        q: '조직도에서 “보고 라인”이 표시하는 것은?',
+        options: ['업무 권한과 결재 흐름', '설비 온도', '재고 수량'],
+        answer: 0,
+        tip: '보고 라인은 누구에게 보고하고 의사결정이 어떻게 전달되는지를 보여줍니다.'
+      },
+      {
+        q: '공정 데이터를 읽을 때 가장 먼저 확인해야 할 것은?',
+        options: ['단위와 기준 범위', '화면 색상', '파일 이름 길이'],
+        answer: 0,
+        tip: '같은 숫자라도 단위와 기준(spec)이 다르면 의미가 완전히 달라집니다.'
+      }
+    ];
+    const qEl = document.getElementById('quizQ');
+    const optEl = document.getElementById('quizOptions');
+    const fbEl = document.getElementById('quizFeedback');
+    const nextEl = document.getElementById('quizNext');
+    if (!qEl || !optEl || !fbEl || !nextEl) return;
+    let idx = Math.floor(Math.random() * questions.length);
+    let answered = false;
+
+    function show(){
+      const item = questions[idx];
+      answered = false;
+      qEl.textContent = item.q;
+      fbEl.textContent = '';
+      optEl.innerHTML = '';
+      item.options.forEach((text, i) => {
+        const b = document.createElement('button');
+        b.className = 'quiz-option';
+        b.type = 'button';
+        b.textContent = text;
+        b.addEventListener('click', () => {
+          if (answered) return;
+          answered = true;
+          [...optEl.children].forEach((c, ci) => {
+            if (ci === item.answer) c.classList.add('correct');
+            else if (ci === i) c.classList.add('wrong');
+            else c.classList.add('muted');
+          });
+          const correctText = item.options[item.answer];
+          fbEl.textContent = i === item.answer
+            ? `✅ 정답입니다! ${item.tip}`
+            : `❌ 오답입니다. 정답은 “${correctText}”입니다. ${item.tip}`;
+        });
+        optEl.appendChild(b);
+      });
+    }
+
+    nextEl.addEventListener('click', () => {
+      idx = (idx + 1 + Math.floor(Math.random() * (questions.length - 1))) % questions.length;
+      show();
+    });
+    show();
+  })();
+
+  // Anonymous Q&A board (shared)
+  (function(){
+    const API = 'https://api.restful-api.dev/objects/ff808181a2289a8e01a283077067060b';
+    const listEl = document.getElementById('qList');
+    const inputEl = document.getElementById('qInput');
+    const submitEl = document.getElementById('qSubmit');
+    const statusEl = document.getElementById('boardStatus');
+    const searchEl = document.getElementById('qSearch');
+    if (!listEl || !inputEl || !submitEl) return;
+    let board = { questions: [] };
+    let busy = false;
+
+    const esc = (s='') => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const fmt = (ts) => { try { return new Date(ts).toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}); } catch(e){ return ''; } };
+    const setStatus = (msg) => { statusEl.textContent = msg || ''; };
+
+    function render(){
+      const keyword = (searchEl?.value || '').trim().toLowerCase();
+      let qs = (board.questions || []).slice().sort((a,b)=>(b.ts||0)-(a.ts||0));
+      if (keyword) {
+        qs = qs.filter(q => {
+          const inQ = (q.text || '').toLowerCase().includes(keyword);
+          const inA = (q.answers||[]).some(a => (a.text||'').toLowerCase().includes(keyword));
+          return inQ || inA;
+        });
+      }
+      if (!qs.length){
+        listEl.innerHTML = `<div class="empty">${keyword ? '검색 결과가 없어요.' : '아직 등록된 질문이 없어요. 첫 질문을 남겨보세요.'}</div>`;
+        return;
+      }
+      listEl.innerHTML = qs.map(q => {
+        const answers = (q.answers||[]).map(a => `
+          <div class="a-item">
+            <div class="a-meta">익명 답변 · ${esc(fmt(a.ts))}</div>
+            <div>${esc(a.text)}</div>
+          </div>`).join('');
+        return `
+          <div class="q-item" data-id="${esc(q.id)}">
+            <div class="q-meta">익명 질문 · ${esc(fmt(q.ts))}</div>
+            <div class="q-text">${esc(q.text)}</div>
+            <div class="answers">${answers || '<div class="a-meta">아직 답변이 없어요.</div>'}</div>
+            <div class="reply-form">
+              <input type="text" placeholder="익명으로 답변 달기" maxlength="300">
+              <button class="btn small ghost" type="button" data-action="reply">답변</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function load(){
+      setStatus('불러오는 중...');
+      try {
+        const r = await fetch(API, { cache: 'no-store' });
+        if (!r.ok) throw new Error('load');
+        const j = await r.json();
+        const data = j && j.data ? j.data : {};
+        board.questions = Array.isArray(data.questions) ? data.questions : [];
+        render();
+        setStatus('');
+      } catch(e) {
+        setStatus('게시판을 불러오지 못했어요. 잠시 후 새로고침 해주세요.');
+        listEl.innerHTML = '<div class="empty">게시판 연결에 실패했습니다.</div>';
+      }
+    }
+
+    async function save(next){
+      const r = await fetch(API, {
+        method:'PUT',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ name:'cvd-qna-board-shimbbori', data:{ questions: next } })
+      });
+      if (!r.ok) throw new Error('save');
+      const j = await r.json();
+      board.questions = (j.data && Array.isArray(j.data.questions)) ? j.data.questions : next;
+      render();
+    }
+
+    submitEl.addEventListener('click', async () => {
+      const text = inputEl.value.trim();
+      if (!text || busy) return;
+      busy = true; setStatus('등록 중...');
+      try {
+        // 최신 데이터 기준으로 저장 (동시 작성 충돌 최소화)
+        const fresh = await (await fetch(API,{cache:'no-store'})).json();
+        const qs = Array.isArray(fresh?.data?.questions) ? fresh.data.questions : (board.questions||[]);
+        qs.push({ id: 'q_' + Date.now() + '_' + Math.random().toString(36).slice(2,7), text, ts: Date.now(), answers: [] });
+        await save(qs);
+        inputEl.value = '';
+        setStatus('등록 완료');
+        setTimeout(()=>setStatus(''), 1200);
+      } catch(e) { setStatus('등록 실패. 다시 시도해주세요.'); }
+      busy = false;
+    });
+
+    listEl.addEventListener('click', async (e) => {
+      const btn = e.target.closest('button[data-action="reply"]');
+      if (!btn || busy) return;
+      const item = btn.closest('.q-item');
+      const id = item?.dataset?.id;
+      const inp = item?.querySelector('input');
+      const text = inp?.value.trim();
+      if (!id || !text) return;
+      busy = true; setStatus('답변 등록 중...');
+      try {
+        const fresh = await (await fetch(API,{cache:'no-store'})).json();
+        const qs = Array.isArray(fresh?.data?.questions) ? fresh.data.questions : (board.questions||[]);
+        const q = qs.find(x => x.id === id);
+        if (!q) throw new Error('notfound');
+        q.answers = Array.isArray(q.answers) ? q.answers : [];
+        q.answers.push({ text, ts: Date.now() });
+        await save(qs);
+        setStatus('답변 등록 완료');
+        setTimeout(()=>setStatus(''), 1200);
+      } catch(err) { setStatus('답변 등록 실패. 다시 시도해주세요.'); }
+      busy = false;
+    });
+
+    searchEl?.addEventListener('input', render);
+    load();
+  })();
+
+  const revealer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        revealer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealer.observe(el));
+
+  const visitEl = document.getElementById('visitCount');
+  if (visitEl) {
+    let count = 0;
+    try {
+      count = parseInt(localStorage.getItem('nova_visit_count') || '0', 10) || 0;
+      count += 1;
+      localStorage.setItem('nova_visit_count', String(count));
+    } catch (e) {
+      count = 1;
+    }
+    visitEl.dataset.count = String(count);
+  }
+
+  const counters = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = +el.dataset.count;
+      const suffix = el.dataset.suffix || '';
+      const duration = 1400;
+      const start = performance.now();
+      const tick = now => {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      counters.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach(el => counters.observe(el));
+</script>
+</body>
+</html>
