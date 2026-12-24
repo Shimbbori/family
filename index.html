@@ -137,9 +137,11 @@
   .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
   .cal-week{color:var(--muted);font-size:.8rem;font-weight:600;margin-bottom:6px}
   .cal-week span:first-child,.cal-week span:last-child{color:var(--pink)}
-  .cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:.9rem}
-  .cal-day.red{color:var(--pink);font-weight:700}
+  .cal-day{aspect-ratio:1;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:10px;font-size:.9rem;padding:4px 2px}
+  .cal-day .cal-event{font-size:.58rem;line-height:1.1;color:var(--cyan);font-weight:600;letter-spacing:-.04em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .cal-day.red .cal-num{color:var(--pink);font-weight:700}
   .cal-day.today{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#07070b;font-weight:900}
+  .cal-day.today .cal-event{color:#07070b}
   .weather-list{display:grid;gap:8px}
   .weather-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--stroke);border-radius:12px;background:rgba(255,255,255,.02);font-size:.9rem}
   .w-emoji{font-size:1.35rem}
@@ -375,6 +377,7 @@
     let month = today.getMonth();
     const fixedHolidays = new Set(['01-01','03-01','05-01','05-05','06-06','08-15','10-03','10-09','12-25']);
     const holidays2026 = new Set(['01-01','02-16','02-17','02-18','03-01','03-02','05-01','05-05','05-24','05-25','06-03','06-06','07-17','08-15','08-17','09-24','09-25','09-26','10-03','10-05','10-09','12-25']);
+    const events = {'2026-12-28':'회식','2026-12-30':'오크밸리','2026-12-31':'오크밸리'};
     function renderCalendar(){
       calTitle.textContent = `${year}년 ${month + 1}월`;
       const firstDay = new Date(year, month, 1).getDay();
@@ -386,7 +389,8 @@
         const key = `${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const isHoliday = fixedHolidays.has(key) || (year === 2026 && holidays2026.has(key));
         const isRed = dow === 0 || dow === 6 || isHoliday;
-        html += `<span class="cal-day${isRed ? ' red' : ''}${isToday ? ' today' : ''}">${d}</span>`;
+        const event = events[`${year}-${key}`] || '';
+        html += `<span class="cal-day${isRed ? ' red' : ''}${isToday ? ' today' : ''}"><span class="cal-num">${d}</span>${event ? `<span class="cal-event">${event}</span>` : ''}</span>`;
       }
       calDays.innerHTML = html;
     }
