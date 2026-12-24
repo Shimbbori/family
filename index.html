@@ -136,9 +136,9 @@
   .cal-nav button{border:1px solid var(--stroke);background:var(--glass);color:var(--fg);width:30px;height:30px;border-radius:8px;cursor:pointer;font:inherit;font-size:.9rem}
   .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
   .cal-week{color:var(--muted);font-size:.8rem;font-weight:600;margin-bottom:6px}
-  .cal-week span:first-child{color:var(--pink)}
-  .cal-week span:last-child{color:var(--cyan)}
+  .cal-week span:first-child,.cal-week span:last-child{color:var(--pink)}
   .cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:.9rem}
+  .cal-day.red{color:var(--pink);font-weight:700}
   .cal-day.today{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#07070b;font-weight:900}
   .weather-list{display:grid;gap:8px}
   .weather-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--stroke);border-radius:12px;background:rgba(255,255,255,.02);font-size:.9rem}
@@ -262,7 +262,7 @@
       <div class="widget-card">
         <div class="widget-head">
           <div class="eyebrow">WEEKLY WEATHER</div>
-          <div class="cal-title">서울 · 주간 예보</div>
+          <div class="cal-title">화성시 동탄7동 · 주간 예보</div>
         </div>
         <div class="weather-list" id="weatherList">날씨를 불러오는 중...</div>
       </div>
@@ -300,59 +300,9 @@
     </div>
   </section>
 
-  <section id="story-a">
-    <div class="reveal">
-      <div class="eyebrow">STORY A</div>
-      <h2>흐름을 읽는 힘.<br>매일의 baseline.</h2>
-      <p class="sub">공정의 흐름을 이해하면 작은 신호도 놓치지 않습니다. 반복된 관찰이 판단을 빠르게 만듭니다.</p>
-    </div>
-  </section>
-
-  <section id="story-b">
-    <div class="reveal">
-      <div class="eyebrow">STORY B</div>
-      <h2>찾는 일이 쉬워지면,<br>답도 가까워집니다.</h2>
-      <p class="sub">필요한 정보를 빠르게 찾는 순간, 문제 해결의 속도도 함께 달라집니다.</p>
-    </div>
-  </section>
-
-  <section id="story-c">
-    <div class="reveal">
-      <div class="eyebrow">STORY C</div>
-      <h2>기록은 남고,<br>경험이 됩니다.</h2>
-      <p class="sub">오늘의 메모가 내일의 기준이 됩니다. 작은 기록이 쌓여 나만의 지식이 됩니다.</p>
-    </div>
-  </section>
-
-  <section id="story-d">
-    <div class="reveal">
-      <div class="eyebrow">STORY D</div>
-      <h2>함께 나누면,<br>멀리 갑니다.</h2>
-      <p class="sub">질문과 답변이 오가는 순간 팀의 이해도가 자랍니다. 지식은 나눌 때 더 선명해집니다.</p>
-    </div>
-  </section>
-
-  <section id="story-e">
-    <div class="reveal">
-      <div class="eyebrow">STORY E</div>
-      <h2>내 것으로 만들 때,<br>실력이 됩니다.</h2>
-      <p class="sub">이해한 뒤 반복하고, 반복한 것을 정리하면 그제서야 나의 역량이 됩니다.</p>
-    </div>
-  </section>
-
-  <section id="contact" class="cta reveal">
-    <div class="eyebrow">READY WHEN YOU ARE</div>
-    <h2>지금 다른 학습도 시작해볼까요?</h2>
-    <p class="sub" style="margin:0 auto 28px">다양한 학습 콘텐츠를 만나보세요.</p>
-    <div class="actions">
-      <button class="btn" onclick="window.open('https://www.google.com','_blank','noopener,noreferrer')">GOOGLE 접속</button>
-      <button class="btn" onclick="alert('환영합니다! NOVA와 함께 시작해요 ✦')">무료 계정 만들기</button>
-    </div>
-  </section>
 </main>
 
 <footer>
-  <div>© 2026 P5-2P/J CVD. All rights reserved.</div>
   <div>Built with HTML · CSS · JavaScript</div>
 </footer>
 
@@ -423,6 +373,8 @@
     const today = new Date();
     let year = today.getFullYear();
     let month = today.getMonth();
+    const fixedHolidays = new Set(['01-01','03-01','05-01','05-05','06-06','08-15','10-03','10-09','12-25']);
+    const holidays2026 = new Set(['01-01','02-16','02-17','02-18','03-01','03-02','05-01','05-05','05-24','05-25','06-03','06-06','07-17','08-15','08-17','09-24','09-25','09-26','10-03','10-05','10-09','12-25']);
     function renderCalendar(){
       calTitle.textContent = `${year}년 ${month + 1}월`;
       const firstDay = new Date(year, month, 1).getDay();
@@ -430,7 +382,11 @@
       let html = '<span></span>'.repeat(firstDay);
       for (let d = 1; d <= lastDate; d++) {
         const isToday = year === today.getFullYear() && month === today.getMonth() && d === today.getDate();
-        html += `<span class="cal-day${isToday ? ' today' : ''}">${d}</span>`;
+        const dow = new Date(year, month, d).getDay();
+        const key = `${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const isHoliday = fixedHolidays.has(key) || (year === 2026 && holidays2026.has(key));
+        const isRed = dow === 0 || dow === 6 || isHoliday;
+        html += `<span class="cal-day${isRed ? ' red' : ''}${isToday ? ' today' : ''}">${d}</span>`;
       }
       calDays.innerHTML = html;
     }
@@ -467,9 +423,9 @@
       });
       weatherList.innerHTML = rows.join('');
     }
-    const fallback = {"time":["2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30"],"weather_code":[3,2,0,71,3,0,71],"temperature_2m_max":[5.5,1.6,-7.7,0.9,2.7,1.0,2.8],"temperature_2m_min":[-2.3,-10.9,-13.8,-11.5,-4.9,-7.0,-7.0]};
+    const fallback = {"time":["2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30"],"weather_code":[3,2,0,71,3,0,3],"temperature_2m_max":[6.6,2.4,-7.1,0.3,4.9,2.0,4.0],"temperature_2m_min":[-2.2,-10.5,-13.7,-12.4,-4.4,-5.6,-5.7]};
     renderWeather(fallback);
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FSeoul&forecast_days=7')
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=37.1673&longitude=127.1088&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FSeoul&forecast_days=7')
       .then(r => { if (!r.ok) throw new Error('weather'); return r.json(); })
       .then(j => { if (j.daily) renderWeather(j.daily); })
       .catch(() => {});
