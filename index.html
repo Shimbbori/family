@@ -149,6 +149,14 @@
   .w-temp{display:flex;gap:10px;min-width:84px;justify-content:flex-end;font-variant-numeric:tabular-nums}
   .w-temp small{color:var(--cyan)}
   .w-empty{color:var(--muted);font-size:.9rem;padding:12px 0}
+  .stock-list{display:grid;gap:8px}
+  .stock-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--stroke);border-radius:12px;background:rgba(255,255,255,.02);font-size:.9rem}
+  .stock-name{font-weight:700}
+  .stock-price{font-weight:700;font-variant-numeric:tabular-nums}
+  .stock-chg{font-variant-numeric:tabular-nums;min-width:92px;text-align:right;font-size:.84rem}
+  .stock-chg.up{color:var(--cyan)}
+  .stock-chg.down{color:var(--pink)}
+  .stock-note{color:var(--muted);font-size:.72rem;margin-top:10px}
   .actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
   .btn.ghost{background:var(--glass);color:#fff;border:1px solid var(--stroke)}
   .btn.ghost:hover{background:rgba(255,255,255,.12);box-shadow:none}
@@ -253,14 +261,23 @@
         </div>
         <div class="weather-list" id="weatherList">날씨를 불러오는 중...</div>
       </div>
+
+      <div class="widget-card">
+        <div class="widget-head">
+          <div class="eyebrow">MARKET</div>
+          <div class="cal-title" id="stockAsOf"></div>
+        </div>
+        <div class="stock-list" id="stockList"></div>
+        <div class="stock-note">확정 종가 기준 · 출처: 한국주식데이터(aikstockdata.com)</div>
+      </div>
     </div>
   </div>
 
   <section id="about">
     <div class="reveal">
       <div class="eyebrow">OUR STORY</div>
-      <h2>단순함은<br>최고의 정교함.</h2>
-      <p class="sub">우리는 수많은 도구 사이에서 길을 잃는 사람들을 위해 NOVA를 만들었습니다. 기술은 눈에 띄지 않을 때 가장 강력합니다.</p>
+      <h2>여기는 둘다 테스트 중</h2>
+      <p class="sub">여기는 둘다 테스트 중</p>
     </div>
   </section>
 
@@ -380,6 +397,46 @@
       .then(r => { if (!r.ok) throw new Error('weather'); return r.json(); })
       .then(j => { if (j.daily) renderWeather(j.daily); })
       .catch(() => {});
+  }
+
+  const stockList = document.getElementById('stockList');
+  if (stockList) {
+    const stockAsOf = document.getElementById('stockAsOf');
+    let currentAsOf = '2026-12-24';
+    let stocks = [
+      { name: '코스피', price: 5246.43, change: 22.99, pct: 0.44 },
+      { name: '코스닥', price: 737.23, change: -3.30, pct: -0.446 },
+      { name: '삼성전자', price: 183700, change: 2900, pct: 1.604 }
+    ];
+    function renderStocks(){
+      stockAsOf.textContent = `${Number(currentAsOf.slice(5,7))}/${Number(currentAsOf.slice(8,10))} 종가`;
+      stockList.innerHTML = stocks.map(s => {
+        const up = s.change >= 0;
+        const pct = (Math.round(s.pct * 100) / 100).toFixed(2);
+        const chg = `${up ? '▲' : '▼'} ${Math.abs(s.change).toLocaleString('ko-KR')} (${up ? '+' : ''}${pct}%)`;
+        return `<div class="stock-row"><span class="stock-name">${s.name}</span><span class="stock-price">${s.price.toLocaleString('ko-KR')}</span><span class="stock-chg ${up ? 'up' : 'down'}">${chg}</span></div>`;
+      }).join('');
+    }
+    renderStocks();
+    const iso = d => d ? `${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6,8)}` : '';
+    Promise.all([
+      fetch('https://aikstockdata.com/data/public/today.json').then(r => { if (!r.ok) throw new Error('today'); return r.json(); }),
+      fetch('https://aikstockdata.com/data/public/s/005930.json').then(r => { if (!r.ok) throw new Error('005930'); return r.json(); })
+    ]).then(([today, samsung]) => {
+      const asOf = iso(today.as_of);
+      if (!asOf || asOf < currentAsOf) return;
+      const kospi = today.market_index && today.market_index['코스피'];
+      const kosdaq = today.market_index && today.market_index['코스닥'];
+      const quote = samsung.quote;
+      if (!kospi || !kosdaq || !quote) return;
+      currentAsOf = asOf;
+      stocks = [
+        { name: '코스피', price: kospi.close, change: kospi.change, pct: kospi.change_pct },
+        { name: '코스닥', price: kosdaq.close, change: kosdaq.change, pct: kosdaq.change_pct },
+        { name: '삼성전자', price: quote.close, change: quote.change, pct: quote.change_pct }
+      ];
+      renderStocks();
+    }).catch(() => {});
   }
 
   const revealer = new IntersectionObserver(entries => {
