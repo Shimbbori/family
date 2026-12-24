@@ -204,21 +204,22 @@
   }
 
   .schedule-section{padding:70px 3vw 90px}
-  .month-strip{display:flex;gap:14px;overflow-x:auto;padding:8px 2px 26px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:rgba(139,92,246,.5) transparent}
-  .month-card{flex:0 0 168px;scroll-snap-align:start;border:1px solid var(--stroke);border-radius:20px;padding:18px;background:rgba(255,255,255,.03);position:relative;overflow:hidden}
-  .month-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:14px;position:relative;z-index:1}
-  .month-label{font-weight:700;font-size:1rem}
-  .month-items{display:grid;gap:6px;position:relative;z-index:1}
-  .month-slot{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.09);min-height:28px}
-  .slot-dot{width:5px;height:5px;border-radius:50%;background:var(--cyan);opacity:.6;flex:none}
-  .month-card.active{border-color:rgba(255,140,66,.65);box-shadow:0 0 24px rgba(255,120,40,.25),inset 0 0 30px rgba(255,120,40,.08)}
-  .month-card.active::before{content:'';position:absolute;inset:-40%;background:radial-gradient(circle,rgba(255,130,40,.3),transparent 62%);animation:flameGlow 1.6s ease-in-out infinite alternate;pointer-events:none}
-  .month-card.active .flame{display:inline-block;font-size:1.15rem;animation:flameFlicker .7s ease-in-out infinite alternate;filter:drop-shadow(0 0 8px rgba(255,140,40,.9))}
-  .month-card.active .month-label{color:#ffd28a;text-shadow:0 0 12px rgba(255,150,50,.7)}
-  .sparkle{position:absolute;color:#ffe59e;font-size:.72rem;pointer-events:none;z-index:2;animation:twinkle 1.4s ease-in-out infinite}
-  .sparkle.s1{top:10px;right:46px;animation-delay:0s}
-  .sparkle.s2{top:44px;right:14px;animation-delay:.45s}
-  .sparkle.s3{bottom:16px;right:28px;animation-delay:.9s}
+  .month-strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;padding:8px 0 18px}
+  .month-card{min-width:0;border:1px solid var(--stroke);border-radius:10px;padding:8px 2px;background:rgba(255,255,255,.03);position:relative;overflow:hidden;text-align:center}
+  .month-head{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:8px;position:relative;z-index:1}
+  .month-year{font-size:.58rem;color:var(--muted);font-weight:600}
+  .month-label{font-weight:700;font-size:.68rem;white-space:nowrap}
+  .month-items{display:grid;gap:4px;position:relative;z-index:1;padding:0 3px}
+  .month-slot{display:flex;justify-content:center;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.09);min-height:14px}
+  .slot-dot{width:4px;height:4px;border-radius:50%;background:var(--cyan);opacity:.6;flex:none}
+  .month-card.active{border-color:rgba(255,140,66,.65);box-shadow:0 0 18px rgba(255,120,40,.25),inset 0 0 18px rgba(255,120,40,.08)}
+  .month-card.active::before{content:'';position:absolute;inset:-30%;background:radial-gradient(circle,rgba(255,130,40,.3),transparent 62%);animation:flameGlow 1.6s ease-in-out infinite alternate;pointer-events:none}
+  .month-card.active .flame{display:block;font-size:.72rem;line-height:1;animation:flameFlicker .7s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px rgba(255,140,40,.9))}
+  .month-card.active .month-label,.month-card.active .month-year{color:#ffd28a;text-shadow:0 0 10px rgba(255,150,50,.7)}
+  .sparkle{position:absolute;color:#ffe59e;font-size:.55rem;pointer-events:none;z-index:2;animation:twinkle 1.4s ease-in-out infinite}
+  .sparkle.s1{top:4px;left:3px;animation-delay:0s}
+  .sparkle.s2{top:34px;right:2px;animation-delay:.45s}
+  .sparkle.s3{bottom:6px;left:4px;animation-delay:.9s}
   @keyframes flameGlow{from{opacity:.45;transform:scale(.94)}to{opacity:1;transform:scale(1.06)}}
   @keyframes flameFlicker{from{transform:scale(.92) rotate(-5deg);opacity:.85}to{transform:scale(1.14) rotate(6deg);opacity:1}}
   @keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.25)}}
@@ -304,7 +305,7 @@
   <section id="schedule" class="schedule-section">
     <div class="reveal">
       <div class="eyebrow">MONTHLY PLAN</div>
-      <h2>27년 12월 — 28년 6월</h2>
+      <h2>26년 12월 — 28년 1월</h2>
       <div class="month-strip" id="monthStrip"></div>
     </div>
   </section>
@@ -470,8 +471,8 @@
   const monthStrip = document.getElementById('monthStrip');
   if (monthStrip) {
     const now = new Date();
-    const months = Array.from({length: 7}, (_, i) => {
-      const d = new Date(2027, 11 + i, 1);
+    const months = Array.from({length: 14}, (_, i) => {
+      const d = new Date(2026, 11 + i, 1);
       return { y: d.getFullYear(), m: d.getMonth() };
     });
     const currentIdx = months.findIndex(x => x.y === now.getFullYear() && x.m === now.getMonth());
@@ -480,7 +481,7 @@
     monthStrip.innerHTML = months.map((x, i) => {
       const active = i === activeIdx;
       return `<div class="month-card${active ? ' active' : ''}" data-month="${x.y}-${String(x.m + 1).padStart(2, '0')}">
-        <div class="month-head"><span class="month-label">${String(x.y).slice(2)}년 ${x.m + 1}월</span>${active ? '<span class="flame">🔥</span>' : ''}</div>
+        <div class="month-head">${active ? '<span class="flame">🔥</span>' : ''}<span class="month-year">${String(x.y).slice(2)}</span><span class="month-label">${x.m + 1}월</span></div>
         <div class="month-items">${slots}</div>
         ${active ? '<span class="sparkle s1">✦</span><span class="sparkle s2">✦</span><span class="sparkle s3">✦</span>' : ''}
       </div>`;
