@@ -132,9 +132,6 @@
   .btn.ghost{background:var(--glass);color:#fff;border:1px solid var(--stroke)}
   .btn.ghost:hover{background:rgba(255,255,255,.12);box-shadow:none}
 
-  .stats{display:flex;gap:50px;margin-top:36px;flex-wrap:wrap;justify-content:center}
-  .stat b{display:block;font-size:2.2rem;letter-spacing:-.04em}
-  .stat small{color:var(--muted);font-size:.8rem}
 
   section{padding:110px 3vw;max-width:550px;margin:auto}
   #features{max-width:550px;}
@@ -201,7 +198,6 @@
     nav{display:none}
     .bento{grid-template-columns:repeat(2,1fr)}
     .card.wide{grid-column:span 2;grid-row:auto}
-    .stats{gap:28px}
   }
   @media(max-width:520px){
     .bento{grid-template-columns:1fr}
@@ -229,14 +225,11 @@
     <h1>유주네 <span class="grad">미니홈피</span></h1>
     <p>우리 가족은 항상 즐겁고, 행복합니다.</p>
 
-    <div class="stats">
-      <div class="stat"><b id="visitCount" data-count="0" data-suffix="">0</b><small>누적 접속수</small></div>
-    </div>
   </div>
 
   <section id="features">
     <div class="reveal">
-      <div class="eyebrow">START</div>
+      <div class="eyebrow">이 달의 일정</div>
       <h2>CVD 공정엔지니어 여정의 시작.</h2>
       <p class="sub">속도, 보안, 확장성. 세 가지를 모두 갖춘 설계로 아이디어가 실현되는 순간까지 함께합니다.</p>
       <div class="start-toggle">
@@ -392,38 +385,6 @@
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => revealer.observe(el));
 
-  const visitEl = document.getElementById('visitCount');
-  if (visitEl) {
-    let count = 0;
-    try {
-      count = parseInt(localStorage.getItem('nova_visit_count') || '0', 10) || 0;
-      count += 1;
-      localStorage.setItem('nova_visit_count', String(count));
-    } catch (e) {
-      count = 1;
-    }
-    visitEl.dataset.count = String(count);
-  }
-
-  const counters = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      const target = +el.dataset.count;
-      const suffix = el.dataset.suffix || '';
-      const duration = 1400;
-      const start = performance.now();
-      const tick = now => {
-        const p = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(target * eased) + suffix;
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-      counters.unobserve(el);
-    });
-  }, { threshold: 0.5 });
-  document.querySelectorAll('[data-count]').forEach(el => counters.observe(el));
 </script>
 </body>
 </html>
